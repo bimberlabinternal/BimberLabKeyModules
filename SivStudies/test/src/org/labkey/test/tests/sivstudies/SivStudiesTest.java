@@ -29,7 +29,7 @@ import java.util.List;
 public class SivStudiesTest extends AbstractStudiesTest
 {
     @Test
-    public void testTbStudiesModule()
+    public void testSivStudiesModule()
     {
         _containerHelper.enableModule("SivStudies");
         _containerHelper.setFolderType("SIV Studies Overview");
