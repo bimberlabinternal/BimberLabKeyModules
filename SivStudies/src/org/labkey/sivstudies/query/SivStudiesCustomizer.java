@@ -1,12 +1,7 @@
 package org.labkey.sivstudies.query;
 
-import org.apache.commons.lang3.StringUtils;
-import org.apache.commons.lang3.math.NumberUtils;
-import org.apache.logging.log4j.Logger;
 import org.labkey.api.basestudy.query.AbstractStudiesCustomizer;
 import org.labkey.api.basestudy.query.AutoCreateDemographicsTrigger;
-import org.labkey.api.basestudy.query.NumericValuesTrigger;
-import org.labkey.api.collections.CaseInsensitiveHashSet;
 import org.labkey.api.data.AbstractTableInfo;
 import org.labkey.api.data.BaseColumnInfo;
 import org.labkey.api.data.ColumnInfo;
@@ -15,13 +10,11 @@ import org.labkey.api.data.JdbcType;
 import org.labkey.api.data.SQLFragment;
 import org.labkey.api.data.TableInfo;
 import org.labkey.api.data.WrappedColumn;
-import org.labkey.api.ldk.table.AbstractTableCustomizer;
 import org.labkey.api.query.ExprColumn;
 import org.labkey.api.query.FieldKey;
 import org.labkey.api.query.LookupForeignKey;
 import org.labkey.api.query.QueryDefinition;
 import org.labkey.api.query.QueryException;
-import org.labkey.api.query.QueryForeignKey;
 import org.labkey.api.query.QueryService;
 import org.labkey.api.query.UserSchema;
 import org.labkey.api.security.User;
@@ -29,14 +22,9 @@ import org.labkey.api.studies.StudiesService;
 import org.labkey.api.studies.query.ResultsOORDisplayColumn;
 import org.labkey.api.study.Dataset;
 import org.labkey.api.study.DatasetTable;
-import org.labkey.api.util.logging.LogHelper;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
-import java.util.Set;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 public class SivStudiesCustomizer extends AbstractStudiesCustomizer
 {
@@ -297,89 +285,6 @@ public class SivStudiesCustomizer extends AbstractStudiesCustomizer
     }
 
     // TODO: was on ART or not??
-
-    private BaseColumnInfo getWrappedIdCol(UserSchema targetQueryUserSchema, String targetQueryName, AbstractTableInfo demographicsTable, String colName)
-    {
-        WrappedColumn col = new WrappedColumn(demographicsTable.getColumn(ID_COL), colName);
-        col.setReadOnly(true);
-        col.setIsUnselectable(true);
-        col.setUserEditable(false);
-        col.setFk(new QueryForeignKey(demographicsTable.getUserSchema(), null, targetQueryUserSchema, null, targetQueryName, ID_COL, ID_COL));
-
-        return col;
-    }
-
-    private void addNumericValuesTrigger(AbstractTableInfo ati)
-    {
-        // This behavior conflicts with ViralLoadsTriggerFactory
-        if ("viralLoads".equalsIgnoreCase(ati.getName()))
-        {
-            return;
-        }
-
-        List<NumericValuesTrigger.StringTransformer> stringTransformers = new ArrayList<>();
-        if ("immunizations".equalsIgnoreCase(ati.getName()))
-        {
-            stringTransformers.add((ti, row, stringValue, propName, errors) -> {
-                if ("quantity".equalsIgnoreCase(propName) & ("Supernatant".equalsIgnoreCase(stringValue) | "Supernatent".equalsIgnoreCase(stringValue)))
-                {
-                    row.put("quantity", null);
-                    String comments = row.get("comments") == null ? null : StringUtils.trimToNull(String.valueOf(row.get("comments")));
-                    comments = (comments == null ? "" : comments + ", ") + "Quantity: Supernatant";
-                    row.put("comments", comments);
-
-                    return true;
-                }
-
-                return false;
-            });
-
-            final Set<String> KNOWN_UNITS = new CaseInsensitiveHashSet("ug", "units");
-            final Pattern UNIT_REGEX = Pattern.compile("^\\d+(\\.\\d+)?([a-zA-Z ]+)$");
-            stringTransformers.add((ti, row, stringValue, propName, errors) -> {
-                if ("quantity".equalsIgnoreCase(propName))
-                {
-                    if (StringUtils.trimToNull(stringValue) == null)
-                    {
-                        _log.error("SivStudiesCustomizer / Unit parsing failed for: {}. A null/empty value was provided, but this should be caught upstream", stringValue);
-                        return false;
-                    }
-
-                    final Matcher matcher = UNIT_REGEX.matcher(stringValue);
-                    if (matcher.find())
-                    {
-                        String stringPart = matcher.group(2);
-                        String numericPart = stringValue.replace(stringPart, "");
-                        stringPart = StringUtils.trimToNull(stringPart);
-
-                        if (!NumberUtils.isCreatable(numericPart))
-                        {
-                            _log.error("SivStudiesCustomizer / Unit parsing failed for: {}", stringValue);
-                        }
-
-                        row.put("quantity", numericPart);
-                        if (KNOWN_UNITS.contains(stringPart))
-                        {
-                            row.put("quantity_units", stringPart);
-                        }
-                        else
-                        {
-                            _log.error("SivStudiesCustomizer / Unit parsing encountered unknown parsed string: {}", stringValue);
-                            String comments = row.get("comments") == null ? null : StringUtils.trimToNull(String.valueOf(row.get("comments")));
-                            comments = (comments == null ? "" : comments + ", ") + "Original quantity: " + stringValue;
-                            row.put("comments", comments);
-                        }
-
-                        return true;
-                    }
-                }
-
-                return false;
-            });
-        }
-
-        ati.addTriggerFactory(new NumericValuesTrigger.Factory(stringTransformers));
-    }
 
     private void customizeViralLoads(AbstractTableInfo ati)
     {
