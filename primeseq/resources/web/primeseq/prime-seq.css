@@ -80,11 +80,11 @@ th.labkey-wp-title-left a:hover {
 	color: #c5050c;
 }
 
-td.labkey-tab, .labkey-tab {
+.labkey-tab {
 	color: #c5050c;
 }
 
-.labkey-tab a {
+.labkey-tab a, .labkey-tab-inactive a, .labkey-tab-active a {
 	color: #c5050c;
 }
 
