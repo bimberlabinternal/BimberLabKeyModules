@@ -84,8 +84,8 @@ th.labkey-wp-title-left a:hover {
 	color: #c5050c;
 }
 
-.labkey-tab a, .labkey-tab-inactive a, .labkey-tab-active a {
-	color: #c5050c;
+.labkey-tab a, li.labkey-tab-inactive a, li.labkey-tab-active a {
+	color: #c5050c !important;
 }
 
 .tool-icon a, .tool-icon a:visited {
@@ -106,5 +106,10 @@ span.button-icon {
 
 /* NOTE: this is added to revert bootstrap's changes */
 html {
-	font-size: 14px; !important;
+	font-size: 14px !important;
+}
+
+/* Ext filter dialog: */
+div.x-window-tc, div.x-window-t1, div.x-window-tr {
+  background: #9b0000;
 }
