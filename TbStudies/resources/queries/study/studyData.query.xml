@@ -2,7 +2,7 @@
     <metadata>
         <tables xmlns="http://labkey.org/data/xml">
             <table tableName="" tableDbType="TABLE" useColumnOrder="true">
-                <javaCustomizer class="org.labkey.tbstudies.query.TbStudiesCustomizer"/>
+                <javaCustomizer class="org.labkey.tbstudies.query.NhpTbStudiesCustomizer"/>
                 <columns>
                     <column columnName="Id">
                         <conceptURI>http://cpas.labkey.com/Study#ParticipantId</conceptURI>
