@@ -81,11 +81,11 @@ th.labkey-wp-title-left a:hover {
 }
 
 .labkey-tab {
-	color: #c5050c;
+	color: #9b0000;
 }
 
 .labkey-tab a, li.labkey-tab-inactive a, li.labkey-tab-active a {
-	color: #c5050c !important;
+	color: #9b0000 !important;
 }
 
 .tool-icon a, .tool-icon a:visited {
@@ -110,6 +110,16 @@ html {
 }
 
 /* Ext filter dialog: */
-div.x-window-tc, div.x-window-t1, div.x-window-tr {
-  background: #9b0000;
+div.x-window-tc, div.x-window-tl, div.x-window-tr,
+div.x-window-ml, div.x-window-mr,
+div.x-window-bl, div.x-window-br {
+  background: #9b0000 !important;
+}
+
+span.x-tab-strip-text {
+  color: #9b0000 !important;
+}
+
+div.x-window-footer {
+  border-bottom-color: #9b0000;
 }
