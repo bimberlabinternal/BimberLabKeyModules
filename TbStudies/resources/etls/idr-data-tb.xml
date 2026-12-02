@@ -102,6 +102,7 @@
                     <setting name="dataSourceQuery" value="idrAnchorDateSourceTB"/>
                     <setting name="dataSourceSubjectColumn" value="subjectId"/>
                     <setting name="dataSourceColumns" value="subjectId,date"/>
+                    <setting name="dataSourceColumnMapping" value="subjectId=Id"/>
                     <setting name="dataSourceColumnDefaults" value="dataSource=Hansen/IDR;category=Mtb Challenge;treatment=Mtb Erdman"/>
                     <setting name="dataSourceAdditionalFilters" value="eventLabel~eq=Mtb Challenge"/>
 
