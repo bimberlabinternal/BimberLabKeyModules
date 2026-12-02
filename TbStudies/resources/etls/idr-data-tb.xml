@@ -47,27 +47,6 @@
                 </settings>
             </taskref>
         </transform>
-        <transform id="pvl" type="TaskRefTransformStep">
-            <taskref ref="org.labkey.api.basestudy.etl.SubjectScopedSelect">
-                <settings>
-                    <setting name="subjectSourceSchema" value="study"/>
-                    <setting name="subjectSourceQuery" value="demographics"/>
-                    <setting name="subjectSourceColumn" value="Id"/>
-
-                    <setting name="dataSourceContainerPath" value="Labs/Bimber"/>
-                    <setting name="dataSourceSchema" value="bimber_data"/>
-                    <setting name="dataSourceQuery" value="idrPvlSource"/>
-                    <setting name="dataSourceSubjectColumn" value="Id"/>
-                    <setting name="dataSourceColumns" value="Id,date,target,sampleType,units,result"/>
-                    <setting name="dataSourceColumnDefaults" value="dataSource=Hansen/IDR"/>
-
-                    <setting name="targetSchema" value="study"/>
-                    <setting name="targetQuery" value="viralLoads"/>
-                    <setting name="targetSubjectColumn" value="Id"/>
-                    <setting name="targetAdditionalFilters" value="dataSource~eq=Hansen/IDR"/>
-                </settings>
-            </taskref>
-        </transform>
         <transform id="outcome" type="TaskRefTransformStep">
             <taskref ref="org.labkey.api.basestudy.etl.SubjectScopedSelect">
                 <settings>

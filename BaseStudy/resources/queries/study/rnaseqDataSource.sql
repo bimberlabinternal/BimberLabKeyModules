@@ -7,6 +7,7 @@ SELECT
     ('Assay(s): ' || assayType || char(10) ||
         'Stims(s): ' || stims || char(10)) as description,
     'Bimber Lab' as dataSource,
+    'scRNA-seq' as category,
     NULL as accessions
 
 FROM (SELECT
@@ -33,6 +34,7 @@ SELECT
         'Sample Types(s): ' || coalesce(sampletype, 'N/A')
         ) as description,
     'Bimber Lab' as dataSource,
+    'RNA-seq' as category,
     s1.accessions
 
 FROM (SELECT
