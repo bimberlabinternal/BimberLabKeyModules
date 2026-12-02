@@ -89,6 +89,6 @@ public class NhpTbStudiesCustomizer extends AbstractStudiesCustomizer
     private void appendTbChallengeColumns(AbstractTableInfo targetTable, String subjectColName, String dateColName)
     {
         appendChallengeColumns(targetTable, subjectColName, dateColName, "timePostTbChallenge", "Mtb Challenge", "Mtb Challenge", "Challenge");
-        appendChallengeColumns(targetTable, subjectColName, dateColName, "timePostVaccination", "Vaccination", "Vaccination", "Vaccination");
+        appendChallengeColumns(targetTable, subjectColName, dateColName, "timePostVaccination", "Vaccination", "Vaccination Start", "Vaccination");
     }
 }
