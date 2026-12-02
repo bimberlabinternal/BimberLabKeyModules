@@ -11,7 +11,6 @@
         <column name="projects/subgroups"/>
         <column name="immunizations/immunizations"/>
         <column name="outcomes/outcomes"/>
-<!--        <column name="timePostTbChallenge/weeksPostChallenge"/>-->
     </columns>
     <sorts>
         <sort column="Id" descending="false"/>
