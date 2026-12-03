@@ -28,6 +28,7 @@ SELECT
 
     s1.subjectId as Id,
     s1.date,
+    s1.sampletype as tissue,
 
     ('Assay(s): ' || application || char(10) ||
         'Types(s): ' || coalesce(librarytype, 'N/A') || char(10) ||
@@ -38,8 +39,8 @@ SELECT
     s1.accessions
 
 FROM (SELECT
-          s.subjectId,
-          s.sampleDate as date,
+      s.subjectId,
+      s.sampleDate as date,
       s.application,
       s.sampletype,
       s.libraryType,
