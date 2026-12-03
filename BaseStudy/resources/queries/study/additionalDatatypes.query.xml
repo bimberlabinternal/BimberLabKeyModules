@@ -12,6 +12,9 @@
                     <column columnName="category">
                         <columnTitle>Category</columnTitle>
                     </column>
+                    <column columnName="tissue">
+                        <columnTitle>Tissue</columnTitle>
+                    </column>
                     <column columnName="accessions">
                         <columnTitle>Accession #(s)</columnTitle>
                         <displayColumnFactory>

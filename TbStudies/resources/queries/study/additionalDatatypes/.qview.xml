@@ -3,6 +3,7 @@
         <column name="Id"/>
         <column name="date"/>
         <column name="timePostTbChallenge/weeksPostChallenge"/>
+        <column name="tissue"/>
         <column name="category"/>
         <column name="description"/>
         <column name="accessions"/>
