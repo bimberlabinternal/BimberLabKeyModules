@@ -178,7 +178,7 @@ public class SivStudiesCustomizer extends AbstractStudiesCustomizer
 
     private void appendSivChallengeColumns(AbstractTableInfo targetTable, String subjectColName, String dateColName)
     {
-        appendChallengeColumns(targetTable, subjectColName, dateColName, "timePostSivChallenge", "SIV Challenge", "SIV Challenge", "Infection");
+        appendChallengeColumns(targetTable, subjectColName, dateColName, "timePostSivChallenge", "SIV Infection", "SIV Infection", "Infection");
     }
 
     private void appendArtColumns(DatasetTable ds, String subjectColName, String dateColName)
