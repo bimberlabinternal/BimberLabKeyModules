@@ -3,29 +3,6 @@
     <name>Hansen/IDR/TB</name>
     <description>TB Studies / Hansen/IDR Data</description>
     <transforms>
-        <transform id="assignment" type="TaskRefTransformStep">
-            <taskref ref="org.labkey.api.basestudy.etl.SubjectScopedSelect">
-                <settings>
-                    <setting name="subjectSourceSchema" value="study"/>
-                    <setting name="subjectSourceQuery" value="demographics"/>
-                    <setting name="subjectSourceColumn" value="Id"/>
-
-                    <setting name="dataSourceContainerPath" value="Labs/Bimber"/>
-                    <setting name="dataSourceSchema" value="bimber_data"/>
-                    <setting name="dataSourceQuery" value="subjects"/>
-                    <setting name="dataSourceSubjectColumn" value="Rh"/>
-                    <setting name="dataSourceColumns" value="Rh,cohortStart,cohortEnd,cohort,RhCode"/>
-                    <setting name="dataSourceColumnMapping" value="Rh=Id,cohortStart=date,cohortEnd=enddate,RhCode=cohortAlias,cohort=study"/>
-                    <setting name="dataSourceColumnDefaults" value="dataSource=Hansen/IDR"/>
-                    <setting name="dataSourceAdditionalFilters" value="cohortStart~neq=0000-00-00"/>
-
-                    <setting name="targetSchema" value="study"/>
-                    <setting name="targetQuery" value="assignment"/>
-                    <setting name="targetSubjectColumn" value="Id"/>
-                    <setting name="targetAdditionalFilters" value="dataSource~eq=Hansen/IDR"/>
-                </settings>
-            </taskref>
-        </transform>
         <transform id="samples" type="TaskRefTransformStep">
             <taskref ref="org.labkey.api.basestudy.etl.SubjectScopedSelect">
                 <settings>
@@ -87,50 +64,6 @@
                     <setting name="targetQuery" value="immunizations"/>
                     <setting name="targetSubjectColumn" value="Id"/>
                     <setting name="targetAdditionalFilters" value="dataSource~eq=Hansen/IDR"/>
-                </settings>
-            </taskref>
-        </transform>
-        <transform id="challenge" type="TaskRefTransformStep">
-            <taskref ref="org.labkey.api.basestudy.etl.SubjectScopedSelect">
-                <settings>
-                    <setting name="subjectSourceSchema" value="study"/>
-                    <setting name="subjectSourceQuery" value="demographics"/>
-                    <setting name="subjectSourceColumn" value="Id"/>
-
-                    <setting name="dataSourceContainerPath" value="Labs/Bimber"/>
-                    <setting name="dataSourceSchema" value="bimber_data"/>
-                    <setting name="dataSourceQuery" value="idrAnchorDateSourceTB"/>
-                    <setting name="dataSourceSubjectColumn" value="subjectId"/>
-                    <setting name="dataSourceColumns" value="subjectId,date"/>
-                    <setting name="dataSourceColumnMapping" value="subjectId=Id"/>
-                    <setting name="dataSourceColumnDefaults" value="dataSource=Hansen/IDR;category=Mtb Challenge;treatment=Mtb Erdman"/>
-                    <setting name="dataSourceAdditionalFilters" value="eventLabel~eq=Mtb Challenge"/>
-
-                    <setting name="targetSchema" value="study"/>
-                    <setting name="targetQuery" value="treatments"/>
-                    <setting name="targetSubjectColumn" value="Id"/>
-                    <setting name="targetAdditionalFilters" value="dataSource~eq=Hansen/IDR;category~eq=Mtb Challenge"/>
-                </settings>
-            </taskref>
-        </transform>
-        <transform id="anchorDates" type="TaskRefTransformStep">
-            <taskref ref="org.labkey.api.basestudy.etl.SubjectScopedSelect">
-                <settings>
-                    <setting name="subjectSourceSchema" value="study"/>
-                    <setting name="subjectSourceQuery" value="demographics"/>
-                    <setting name="subjectSourceColumn" value="Id"/>
-
-                    <setting name="dataSourceContainerPath" value="Labs/Bimber"/>
-                    <setting name="dataSourceSchema" value="bimber_data"/>
-                    <setting name="dataSourceQuery" value="idrAnchorDateSourceTB"/>
-                    <setting name="dataSourceSubjectColumn" value="subjectId"/>
-                    <setting name="dataSourceColumns" value="subjectId,date,eventLabel"/>
-                    <setting name="dataSourceColumnDefaults" value="dataSource=Hansen/IDR"/>
-
-                    <setting name="targetSchema" value="studies"/>
-                    <setting name="targetQuery" value="subjectAnchorDates"/>
-                    <setting name="targetSubjectColumn" value="subjectId"/>
-                    <setting name="targetAdditionalFilters" value="dataSource~eq=Hansen/IDR;eventLabel~in=Mtb Challenge;Vaccination"/>
                 </settings>
             </taskref>
         </transform>

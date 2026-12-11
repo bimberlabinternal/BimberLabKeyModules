@@ -279,11 +279,7 @@ public class SubjectScopedSelect implements TaskRefTask
         }
 
         SimpleFilter filter = new SimpleFilter();
-        String[] filters = rawVal.split(";");
-        for (String queryParam : filters)
-        {
-            filter.addUrlFilters(new ActionURL().setRawQuery(queryParam), null);
-        }
+        filter.addUrlFilters(new ActionURL().setRawQuery(rawVal), null);
 
         return filter.getClauses().stream().map(fc -> {
             if (fc instanceof CompareType.AbstractCompareClause cc)
