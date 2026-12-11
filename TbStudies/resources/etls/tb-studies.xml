@@ -150,7 +150,7 @@
                     <setting name="dataSourceSchema" value="study"/>
                     <setting name="dataSourceQuery" value="rnaseqDataSource"/>
                     <setting name="dataSourceSubjectColumn" value="Id"/>
-                    <setting name="dataSourceColumns" value="Id,date,description,dataSource,category,tissue"/>
+                    <setting name="dataSourceColumns" value="Id,date,description,dataSource,category,tissue,accessions"/>
 
                     <setting name="targetSchema" value="study"/>
                     <setting name="targetQuery" value="additionalDatatypes"/>

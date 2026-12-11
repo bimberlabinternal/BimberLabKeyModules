@@ -8,7 +8,7 @@ SELECT
         'Stims(s): ' || stims || char(10)) as description,
     'Bimber Lab' as dataSource,
     'scRNA-seq' as category,
-    NULL as accessions
+    s1.accessions
 
 FROM (SELECT
           s.sortid.sampleid.subjectId,
@@ -48,6 +48,6 @@ FROM (SELECT
 
       FROM "/Labs/Bimber".sequenceanalysis.sequence_readsets s
       WHERE s.subjectId IS NOT NULL AND s.application = 'RNA-seq' AND s.sampleDate IS NOT NULL
-        AND librarytype != 'SMART-seq2'
+        AND is_distinct_from(librarytype, 'SMART-seq2')
       GROUP BY s.subjectId, s.sampleDate, s.sampletype, s.application, s.libraryType
      ) s1
