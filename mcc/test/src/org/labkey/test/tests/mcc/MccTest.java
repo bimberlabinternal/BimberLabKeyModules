@@ -598,7 +598,7 @@ public class MccTest extends BaseWebDriverTest
         goBack();
 
         // Repeat to ensure the assignment is picked up
-        waitAndClick(Locator.tagWithText("button", "Assign to RAB Reviewers"));
+        waitAndClick(WAIT_FOR_PAGE * 2, Locator.tagWithText("button", "Assign to RAB Reviewers"), 0);
         waitForElement(Locator.tagWithText("h2", "Assign for RAB Review").notHidden());
         waitForElement(Locator.tagWithText("p", getCurrentUserName() + " (already assigned)"));
         waitAndClickAndWait(Locator.tagWithText("button", "Submit"));
